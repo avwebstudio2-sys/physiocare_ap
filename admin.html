@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="bs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Admin · Physio Care</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="img/logo-mark.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600&family=Barlow:wght@400;500;600&display=swap&subset=latin-ext" rel="stylesheet">
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <path id="hand" d="M60 200C50 172 34 150 26 126C20 112 10 98 4 84C0 76 8 70 14 78C20 88 26 98 32 104L30 38C29 28 40 27 41 37L43 92L45 22C45 12 57 12 57 22L57 92L60 30C60 20 71 20 71 30L70 96L75 50C75 41 85 41 85 51L82 110C82 140 74 172 60 200Z"/>
+    <symbol id="mark" viewBox="360 190 360 460">
+      <use href="#hand" fill="#3AB4E6" transform="translate(568 196) rotate(6) scale(1.35)"/>
+      <use href="#hand" fill="#3AB4E6" transform="translate(532 340) rotate(-14) scale(-1.35 1.35)"/>
+      <g fill="#46B6A9">
+        <circle cx="560" cy="256" r="7"/><circle cx="537" cy="295" r="11"/><circle cx="527" cy="338" r="12"/>
+        <circle cx="530" cy="382" r="13"/><circle cx="548" cy="428" r="14"/><circle cx="569" cy="470" r="14"/>
+        <circle cx="576" cy="513" r="13"/><circle cx="565" cy="556" r="11"/><circle cx="546" cy="598" r="8"/>
+      </g>
+    </symbol>
+  </defs>
+</svg>
+
+<!-- ============ PRIJAVA ============ -->
+<section class="login" id="login" aria-labelledby="loginTitle">
+  <form class="login__card" id="loginForm">
+    <svg class="login__mark" aria-hidden="true"><use href="#mark"/></svg>
+    <h1 id="loginTitle">Physio Care admin</h1>
+    <p class="login__sub">Termini, poruke i radno vrijeme na jednom mjestu.</p>
+    <label class="f"><span>Korisničko ime</span><input name="user" autocomplete="username" value="almir"></label>
+    <label class="f"><span>Lozinka</span><input name="pass" type="password" autocomplete="current-password" value="demo1234"></label>
+    <button class="b b--primary b--block" type="submit">Prijava</button>
+    <p class="login__note">Demo verzija: prijava prihvata bilo koje podatke, a sve se čuva samo u ovom pregledniku.</p>
+    <a class="login__back" href="index.html">Nazad na stranicu</a>
+  </form>
+</section>
+
+<!-- ============ APLIKACIJA ============ -->
+<div class="app" id="app" hidden>
+  <aside class="side">
+    <a class="side__brand" href="#pregled">
+      <svg aria-hidden="true"><use href="#mark"/></svg>
+      <span><b>Physio Care</b><small>Admin panel</small></span>
+    </a>
+    <nav class="side__nav" aria-label="Admin navigacija">
+      <a href="#pregled" data-view="pregled">Pregled</a>
+      <a href="#rezervacije" data-view="rezervacije">Rezervacije <em id="navPending"></em></a>
+      <a href="#kalendar" data-view="kalendar">Kalendar</a>
+      <a href="#poruke" data-view="poruke">Poruke <em id="navUnread"></em></a>
+      <a href="#postavke" data-view="postavke">Postavke</a>
+    </nav>
+    <div class="side__foot">
+      <div class="side__user"><span class="av" style="--h:196">AP</span><span><b>Almir Potur</b><small>Dipl. fizioterapeut</small></span></div>
+      <a href="index.html" target="_blank" rel="noopener">Otvori stranicu</a>
+      <button type="button" id="logout">Odjava</button>
+    </div>
+  </aside>
+
+  <main class="main" id="main" tabindex="-1">
+
+    <!-- PREGLED -->
+    <section class="view" data-view="pregled" aria-labelledby="tPregled">
+      <header class="vhead">
+        <div>
+          <h2 id="tPregled">Danas</h2>
+          <p class="vhead__sub" id="todayLabel"></p>
+        </div>
+        <button class="b b--primary" type="button" data-new>Novi termin</button>
+      </header>
+
+      <div class="kpis" id="kpis"></div>
+
+      <div class="grid2">
+        <div class="panel">
+          <div class="panel__head"><h3>Kičma dana</h3><span class="legend"><i class="lg lg--ok"></i>potvrđen <i class="lg lg--wait"></i>čeka <i class="lg lg--done"></i>završen <i class="lg lg--free"></i>slobodno</span></div>
+          <ol class="spine" id="spine"></ol>
+        </div>
+        <div class="panel">
+          <div class="panel__head"><h3>Čeka vašu potvrdu</h3><a href="#rezervacije" data-filter="pending">Sve</a></div>
+          <ul class="queue" id="queue"></ul>
+        </div>
+      </div>
+
+      <div class="grid2 grid2--b">
+        <div class="panel">
+          <div class="panel__head"><h3>Ova sedmica</h3><span class="muted" id="weekTotal"></span></div>
+          <div class="week" id="weekChart"></div>
+        </div>
+        <div class="panel">
+          <div class="panel__head"><h3>Nove poruke</h3><a href="#poruke">Sve poruke</a></div>
+          <ul class="mini" id="miniMsgs"></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- REZERVACIJE -->
+    <section class="view" data-view="rezervacije" aria-labelledby="tRez" hidden>
+      <header class="vhead">
+        <div><h2 id="tRez">Rezervacije</h2><p class="vhead__sub">Zahtjevi sa stranice, Instagrama i telefona.</p></div>
+        <button class="b b--primary" type="button" data-new>Novi termin</button>
+      </header>
+      <div class="toolbar">
+        <div class="tabs" role="tablist" id="statusTabs">
+          <button role="tab" data-s="all">Svi</button>
+          <button role="tab" data-s="pending">Čekaju</button>
+          <button role="tab" data-s="confirmed">Potvrđeni</button>
+          <button role="tab" data-s="done">Završeni</button>
+          <button role="tab" data-s="cancelled">Otkazani</button>
+        </div>
+        <input class="search" id="search" type="search" placeholder="Traži pacijenta, telefon ili tretman" aria-label="Pretraga rezervacija">
+      </div>
+      <div class="panel panel--flush">
+        <table class="tbl" id="tbl">
+          <thead><tr><th>Pacijent</th><th>Tretman</th><th class="r">Termin</th><th>Izvor</th><th>Status</th><th class="r"><span class="sr">Akcije</span></th></tr></thead>
+          <tbody></tbody>
+        </table>
+        <p class="empty" id="tblEmpty" hidden>Nema rezervacija za ovaj filter.</p>
+      </div>
+    </section>
+
+    <!-- KALENDAR -->
+    <section class="view" data-view="kalendar" aria-labelledby="tCal" hidden>
+      <header class="vhead">
+        <div><h2 id="tCal">Kalendar</h2><p class="vhead__sub" id="calRange"></p></div>
+        <div class="vhead__act">
+          <button class="b" type="button" id="calPrev" aria-label="Prethodna sedmica">Prethodna</button>
+          <button class="b" type="button" id="calToday">Ova sedmica</button>
+          <button class="b" type="button" id="calNext" aria-label="Sljedeća sedmica">Sljedeća</button>
+        </div>
+      </header>
+      <div class="panel panel--flush cal-wrap">
+        <div class="cal" id="cal"></div>
+      </div>
+      <p class="muted cal-legend"><i class="lg lg--ok"></i>potvrđen <i class="lg lg--wait"></i>čeka potvrdu <i class="lg lg--done"></i>završen · otkazani se ne prikazuju</p>
+    </section>
+
+    <!-- PORUKE -->
+    <section class="view" data-view="poruke" aria-labelledby="tMsg" hidden>
+      <header class="vhead"><div><h2 id="tMsg">Poruke</h2><p class="vhead__sub">Sa kontakt forme na stranici.</p></div></header>
+      <div class="panel panel--flush inbox">
+        <ul class="inbox__list" id="inboxList"></ul>
+        <article class="inbox__read" id="inboxRead"><p class="empty">Odaberite poruku.</p></article>
+      </div>
+    </section>
+
+    <!-- POSTAVKE -->
+    <section class="view" data-view="postavke" aria-labelledby="tSet" hidden>
+      <header class="vhead"><div><h2 id="tSet">Postavke</h2><p class="vhead__sub">Radno vrijeme se odmah vidi na stranici i u slobodnim terminima.</p></div></header>
+      <form class="panel settings" id="settingsForm">
+        <h3>Radno vrijeme</h3>
+        <div class="hours" id="hoursRows"></div>
+        <h3>Online rezervacije</h3>
+        <label class="row-check"><input type="checkbox" name="acceptOnline"> <span>Primaj zahtjeve za termin preko stranice</span></label>
+        <label class="f f--inline"><span>Trajanje jednog termina</span>
+          <select name="slotMinutes"><option value="30">30 min</option><option value="45">45 min</option><option value="60">60 min</option></select>
+        </label>
+        <div class="settings__act">
+          <button class="b b--primary" type="submit">Sačuvaj</button>
+          <button class="b b--ghost" type="button" id="resetDemo">Vrati demo podatke</button>
+        </div>
+      </form>
+    </section>
+
+  </main>
+</div>
+
+<!-- Novi termin -->
+<dialog class="dlg" id="dlgNew" aria-labelledby="dlgTitle">
+  <form method="dialog" id="newForm">
+    <h3 id="dlgTitle">Novi termin</h3>
+    <label class="f"><span>Pacijent</span><input name="name" required placeholder="Ime i prezime"></label>
+    <label class="f"><span>Telefon</span><input name="phone" required placeholder="06x xxx xxx"></label>
+    <label class="f"><span>Tretman</span><select name="treatment" id="newTreat"></select></label>
+    <div class="f2">
+      <label class="f"><span>Dan</span><input name="date" type="date" required></label>
+      <label class="f"><span>Vrijeme</span><input name="time" type="time" step="900" required value="10:00"></label>
+    </div>
+    <label class="f"><span>Napomena</span><input name="note" placeholder="Npr. zakazao telefonom"></label>
+    <div class="dlg__act">
+      <button class="b b--ghost" value="cancel" formnovalidate>Odustani</button>
+      <button class="b b--primary" value="ok">Dodaj potvrđen termin</button>
+    </div>
+  </form>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script src="js/store.js"></script>
+<script src="js/admin.js"></script>
+</body>
+</html>

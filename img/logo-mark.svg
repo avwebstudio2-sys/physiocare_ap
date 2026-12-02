@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="360 190 360 460" fill="none">
+  <defs>
+    <path id="hand" d="M60 200C50 172 34 150 26 126C20 112 10 98 4 84C0 76 8 70 14 78C20 88 26 98 32 104L30 38C29 28 40 27 41 37L43 92L45 22C45 12 57 12 57 22L57 92L60 30C60 20 71 20 71 30L70 96L75 50C75 41 85 41 85 51L82 110C82 140 74 172 60 200Z"/>
+  </defs>
+  <use href="#hand" fill="#3AB4E6" transform="translate(568 196) rotate(6) scale(1.35)"/>
+  <use href="#hand" fill="#3AB4E6" transform="translate(532 340) rotate(-14) scale(-1.35 1.35)"/>
+  <g fill="#46B6A9">
+    <circle cx="560" cy="256" r="7"/><circle cx="537" cy="295" r="11"/><circle cx="527" cy="338" r="12"/>
+    <circle cx="530" cy="382" r="13"/><circle cx="548" cy="428" r="14"/><circle cx="569" cy="470" r="14"/>
+    <circle cx="576" cy="513" r="13"/><circle cx="565" cy="556" r="11"/><circle cx="546" cy="598" r="8"/>
+  </g>
+</svg>

@@ -1,0 +1,513 @@
+<!doctype html>
+<html lang="bs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Physio Care: fizioterapija i manualna terapija, Almir Potur</title>
+  <meta name="description" content="Physio Care: diplomirani fizioterapeut Almir Potur, Konjic. Masaža, manualna terapija, dry needling, kineziterapija, fizikalna terapija, cupping, hidžama i elektropunkcija. Rezervišite termin online.">
+  <meta name="theme-color" content="#0A0D10">
+  <link rel="icon" href="img/logo-mark.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600&family=Barlow:ital,wght@0,400;0,500;0,600;1,400&display=swap&subset=latin-ext" rel="stylesheet">
+  <link rel="preload" as="image" href="img/spine-xray.jpg">
+  <link rel="stylesheet" href="css/style.css">
+  <script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <path id="hand" d="M60 200C50 172 34 150 26 126C20 112 10 98 4 84C0 76 8 70 14 78C20 88 26 98 32 104L30 38C29 28 40 27 41 37L43 92L45 22C45 12 57 12 57 22L57 92L60 30C60 20 71 20 71 30L70 96L75 50C75 41 85 41 85 51L82 110C82 140 74 172 60 200Z"/>
+    <symbol id="mark" viewBox="360 190 360 460">
+      <use href="#hand" fill="#3AB4E6" transform="translate(568 196) rotate(6) scale(1.35)"/>
+      <use href="#hand" fill="#3AB4E6" transform="translate(532 340) rotate(-14) scale(-1.35 1.35)"/>
+      <g fill="#46B6A9">
+        <circle cx="560" cy="256" r="7"/><circle cx="537" cy="295" r="11"/><circle cx="527" cy="338" r="12"/>
+        <circle cx="530" cy="382" r="13"/><circle cx="548" cy="428" r="14"/><circle cx="569" cy="470" r="14"/>
+        <circle cx="576" cy="513" r="13"/><circle cx="565" cy="556" r="11"/><circle cx="546" cy="598" r="8"/>
+      </g>
+    </symbol>
+  </defs>
+</svg>
+
+<!-- ============ LOADER ============ -->
+<div class="loader" id="loader" aria-hidden="true">
+  <div class="loader__center">
+    <svg class="loader__mark" viewBox="360 190 360 460">
+      <g class="lh lh--r"><use href="#hand" fill="#3AB4E6" transform="translate(568 196) rotate(6) scale(1.35)"/></g>
+      <g class="lh lh--l"><use href="#hand" fill="#3AB4E6" transform="translate(532 340) rotate(-14) scale(-1.35 1.35)"/></g>
+      <g class="ld" fill="#46B6A9">
+        <circle cx="546" cy="598" r="8"/><circle cx="565" cy="556" r="11"/><circle cx="576" cy="513" r="13"/>
+        <circle cx="569" cy="470" r="14"/><circle cx="548" cy="428" r="14"/><circle cx="530" cy="382" r="13"/>
+        <circle cx="527" cy="338" r="12"/><circle cx="537" cy="295" r="11"/><circle cx="560" cy="256" r="7"/>
+      </g>
+    </svg>
+    <p class="loader__word"><span>Physio Care</span></p>
+    <p class="loader__by"><span>by Almir Potur</span></p>
+  </div>
+  <p class="loader__count"><span id="loaderCount">0</span></p>
+  <p class="loader__place">Dipl. fizioterapeut</p>
+</div>
+
+<!-- ============ TOP BAR (pojavljuje se nakon hero sekcije) ============ -->
+<header class="bar" id="bar">
+  <a class="bar__brand" href="#top" aria-label="Physio Care, na vrh">
+    <svg class="bar__mark" aria-hidden="true"><use href="#mark"/></svg>
+    <span>Physio Care</span>
+  </a>
+  <nav class="bar__nav" aria-label="Glavna navigacija">
+    <a href="#tretmani">Tretmani</a>
+    <a href="#lijecimo">Šta liječimo</a>
+    <a href="#ordinacija">Iz ordinacije</a>
+    <a href="#o-meni">O meni</a>
+    <a href="#kontakt">Kontakt</a>
+  </nav>
+  <a class="btn btn--sm" href="#rezervacija">Rezerviši termin</a>
+  <button class="bar__menu" id="menuBtn" aria-expanded="false" aria-controls="mobileNav">Meni</button>
+</header>
+<nav class="mnav" id="mobileNav" aria-label="Mobilna navigacija" hidden>
+  <a href="#tretmani">Tretmani</a>
+  <a href="#lijecimo">Šta liječimo</a>
+  <a href="#ordinacija">Iz ordinacije</a>
+  <a href="#dolazak">Prvi dolazak</a>
+  <a href="#o-meni">O meni</a>
+  <a href="#pitanja">Pitanja</a>
+  <a href="#rezervacija">Rezervacija</a>
+  <a href="#kontakt">Kontakt</a>
+</nav>
+
+<main id="top">
+
+<!-- ============ SPLIT STAGE: hero + uvod + tretmani ============ -->
+<div class="split">
+
+  <!-- Fiksna pozornica: kičma -->
+  <aside class="stage" aria-label="Anatomski prikaz kičme">
+    <div class="stage__frame">
+      <figure class="stage__img is-on" data-frame="hero">
+        <img src="img/spine-xray.jpg" width="1300" height="1817" alt="Kičma sprijeda, straga i sa strane, anatomska tabla iz 1909. obojena kao rendgenski snimak">
+      </figure>
+      <figure class="stage__img" data-frame="uvod">
+        <video src="video/masaza.mp4" poster="video/masaza.jpg" width="540" height="960" muted loop playsinline preload="none" aria-label="Almir radi terapijsku masažu leđa i ramena"></video>
+      </figure>
+      <figure class="stage__img" data-frame="tretmani">
+        <img src="img/spine-plate.jpg" width="1200" height="2013" alt="Kičma i karlica, stara anatomska ilustracija obojena kao rendgenski snimak" loading="lazy">
+      </figure>
+
+      <!-- Tačke kičme iz logoa: markeri regija -->
+      <svg class="stage__dots" viewBox="0 0 60 400" aria-hidden="true">
+        <circle data-r="vrat" cx="34" cy="20" r="5"/>
+        <circle data-r="vrat" cx="26" cy="58" r="8"/>
+        <circle data-r="ledja" cx="22" cy="100" r="9"/>
+        <circle data-r="ledja rame" cx="24" cy="142" r="10"/>
+        <circle data-r="ledja" cx="32" cy="186" r="11"/>
+        <circle data-r="krize" cx="40" cy="230" r="11"/>
+        <circle data-r="krize" cx="42" cy="274" r="10"/>
+        <circle data-r="krize koljeno" cx="36" cy="318" r="8"/>
+        <circle data-r="krize zglob" cx="28" cy="360" r="5"/>
+      </svg>
+      <p class="stage__region" id="stageRegion" aria-live="polite"></p>
+    </div>
+    <div class="stage__foot">
+      <span id="stageHours">Pon–Pet 08–20 · Sub 09–14</span>
+      <span>Termini po dogovoru</span>
+    </div>
+  </aside>
+
+  <!-- Kolona za čitanje -->
+  <div class="read">
+
+    <section class="hero" aria-labelledby="heroTitle">
+      <div class="hero__top">
+        <a href="#tretmani" class="hero__link">Tretmani</a>
+        <a href="#top" class="hero__brand" aria-label="Physio Care">
+          <svg class="hero__mark" aria-hidden="true"><use href="#mark"/></svg>
+          <span class="hero__word">Physio Care</span>
+        </a>
+        <a href="#kontakt" class="hero__link">Kontakt</a>
+      </div>
+      <div class="hero__body">
+        <h1 id="heroTitle" class="hero__title">Fizioterapija i pokret</h1>
+        <p class="hero__lead">Physio Care je praksa diplomiranog fizioterapeuta Almira Potura. Manualna terapija, dry needling, kineziterapija i masaža, s planom koji dogovaramo za vaše tijelo.</p>
+        <div class="hero__actions">
+          <a class="btn btn--sky magnetic" href="#rezervacija">Rezerviši termin</a>
+          <a class="tlink" href="https://www.instagram.com/physiocare_ap/" target="_blank" rel="noopener">@physiocare_ap</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="intro" id="uvod" data-stage="uvod" aria-labelledby="introTitle">
+      <h2 id="introTitle" class="h-md reveal">Ruke, igla i pokret</h2>
+      <div class="intro__text reveal-group">
+        <p class="strong">Physio Care je fizioterapeutska praksa u Konjicu koju vodi Almir Potur, diplomirani fizioterapeut.</p>
+        <p>Na prvom dolasku pitamo gdje boli, kada je počelo i šta vam smeta u danu. Tek onda biramo tehniku: ruke, iglu, pokret ili čašice.</p>
+        <p>Najčešće radimo s bolnim stanjima kičme, sportskim povredama, tendinopatijama i oporavkom nakon moždanog udara.</p>
+        <p>Cjenovnik ne postoji. Cijenu dogovaramo prema tretmanu i broju dolazaka, prije nego što počnemo, pa nema iznenađenja.</p>
+        <p><a class="tlink" href="#tretmani">Pogledajte svih osam tretmana</a></p>
+      </div>
+    </section>
+
+    <section class="treat" id="tretmani" data-stage="tretmani" aria-labelledby="treatTitle">
+      <h2 id="treatTitle" class="h-md reveal">Osam tretmana</h2>
+
+      <!-- Živa stvar: gdje vas boli? -->
+      <div class="pain reveal">
+        <p class="pain__q" id="painQ">Gdje vas boli?</p>
+        <div class="pain__chips" role="group" aria-labelledby="painQ">
+          <button type="button" class="chip" data-region="vrat">Vrat</button>
+          <button type="button" class="chip" data-region="rame">Rame</button>
+          <button type="button" class="chip" data-region="ledja">Leđa</button>
+          <button type="button" class="chip" data-region="krize">Križa</button>
+          <button type="button" class="chip" data-region="lakat">Lakat i šaka</button>
+          <button type="button" class="chip" data-region="koljeno">Koljeno</button>
+          <button type="button" class="chip" data-region="zglob">Skočni zglob</button>
+        </div>
+        <div class="pain__answer" id="painAnswer" aria-live="polite">
+          <p>Odaberite mjesto, pa ćemo označiti tretmane koje tu najčešće koristimo.</p>
+        </div>
+      </div>
+
+      <div class="tlist" id="tlist">
+        <!-- puni main.js iz PC.TREATMENTS; ispod je fallback bez skripte -->
+        <noscript>
+          <ul class="tlist__group">
+            <li>Masaža</li><li>Manualna terapija i manipulacija</li><li>Dry needling</li><li>Elektropunkcija</li>
+            <li>Kineziterapija</li><li>Fizikalna terapija</li><li>Cupping</li><li>Hidžama</li>
+          </ul>
+        </noscript>
+      </div>
+      <p class="treat__note reveal">Trajanje je okvirno. Cijenu dogovaramo za svaki tretman posebno.</p>
+    </section>
+
+  </div>
+</div>
+
+<!-- ============ ŠTA LIJEČIMO (puna širina, tirkizno polje) ============ -->
+<section class="cure" id="lijecimo" aria-labelledby="cureTitle">
+  <div class="cure__grid">
+    <div class="cure__head">
+      <h2 id="cureTitle" class="h-xl split-lines">Šta liječimo</h2>
+      <p class="cure__lead">Stanja s kojima pacijenti najčešće dolaze, od akutne ukočenosti do dugog oporavka.</p>
+    </div>
+    <div class="cure__blocks">
+      <article class="cblock">
+        <h3 class="h-sm">Kičma</h3>
+        <div class="cblock__row">
+          <figure class="cblock__img"><video src="video/ls-manipulacija.mp4" poster="video/ls-manipulacija.jpg" width="540" height="540" muted loop playsinline preload="none" aria-label="Manipulacija lumbosakralnog segmenta kičme"></video></figure>
+          <ul>
+            <li>Prolaps i protruzija diska</li>
+            <li>Lumbalni bolni sindrom</li>
+            <li>Išijas i bol koji ide niz nogu</li>
+            <li>Ukočen i bolan vrat</li>
+            <li>Glavobolja koja kreće iz vrata</li>
+          </ul>
+        </div>
+      </article>
+      <article class="cblock cblock--flip">
+        <h3 class="h-sm">Sportske povrede</h3>
+        <div class="cblock__row">
+          <figure class="cblock__img"><img src="img/masazni-pistolj-still.jpg" width="720" height="1180" alt="Tretman leđa masažnim pištoljem" loading="lazy" style="object-position: 50% 60%"></figure>
+          <ul>
+            <li>Istegnuća i rupture mišića</li>
+            <li>Uganuća skočnog zgloba</li>
+            <li>Oporavak nakon operacije koljena</li>
+            <li>Preopterećenje kod trčanja i planinarenja</li>
+            <li>Siguran povratak treningu</li>
+          </ul>
+        </div>
+      </article>
+      <article class="cblock">
+        <h3 class="h-sm">Tetive i zglobovi</h3>
+        <div class="cblock__row">
+          <figure class="cblock__img"><img src="img/spine-plate.jpg" width="1200" height="2013" alt="Karlica i donji dio kičme, detalj stare anatomske ilustracije" loading="lazy" style="object-position: 50% 30%"></figure>
+          <ul>
+            <li>Teniski i golferski lakat</li>
+            <li>Bolno rame i sindrom sraza</li>
+            <li>Ahilova tetiva</li>
+            <li>Patelarni tendinitis</li>
+          </ul>
+        </div>
+      </article>
+      <article class="cblock cblock--flip">
+        <h3 class="h-sm">Neurološki oporavak</h3>
+        <div class="cblock__row">
+          <figure class="cblock__img"><img src="img/spine-xray.jpg" width="1300" height="1817" alt="Bočni prikaz kičme, detalj anatomske table" loading="lazy" style="object-position: 92% 70%"></figure>
+          <ul>
+            <li>Oporavak nakon moždanog udara</li>
+            <li>Povrede brahijalnog pleksusa</li>
+            <li>Ponovno učenje hoda i ravnoteže</li>
+            <li>Vježbe za samostalnost u danu</li>
+          </ul>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ IZ ORDINACIJE (videi) ============ -->
+<section class="clinic" id="ordinacija" aria-labelledby="clinicTitle">
+  <div class="clinic__grid">
+    <div class="clinic__head">
+      <h2 id="clinicTitle" class="h-lg split-lines">Iz ordinacije</h2>
+      <p>Kratki snimci tretmana kakvi se rade svaki dan: hidžama, spinalna manipulacija i masaža. Dodirnite dugme za zvuk.</p>
+      <a class="tlink" href="https://www.instagram.com/physiocare_ap/" target="_blank" rel="noopener">Više snimaka na @physiocare_ap</a>
+    </div>
+    <div class="reels">
+      <figure class="reel">
+        <div class="reel__media">
+          <video src="video/hidzama.mp4" poster="video/hidzama.jpg" width="540" height="960" muted loop playsinline preload="none" aria-label="Hidžama: postavljanje vakuum čašica na leđa"></video>
+          <button type="button" class="reel__sound" aria-pressed="false">Zvuk</button>
+        </div>
+        <figcaption>Hidžama: tradicionalna metoda, savremen pristup</figcaption>
+      </figure>
+      <figure class="reel reel--wide">
+        <div class="reel__media">
+          <video src="video/manipulacija.mp4" poster="video/manipulacija.jpg" width="540" height="300" muted loop playsinline preload="none" aria-label="Spinalna manipulacija vratnog i grudnog dijela kičme"></video>
+          <button type="button" class="reel__sound" aria-pressed="false">Zvuk</button>
+        </div>
+        <figcaption>Spinalna manipulacija, najbolje uz zvuk</figcaption>
+      </figure>
+      <figure class="reel">
+        <div class="reel__media">
+          <video src="video/masazni-pistolj.mp4" poster="video/masazni-pistolj.jpg" width="540" height="884" muted loop playsinline preload="none" aria-label="Masaža leđa rukama i masažnim pištoljem"></video>
+          <button type="button" class="reel__sound" aria-pressed="false">Zvuk</button>
+        </div>
+        <figcaption>Masaža protiv bolova, napetosti i stresa</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============ DOLAZAK (listić na tamnoj podlozi) ============ -->
+<section class="visit" id="dolazak" aria-labelledby="visitTitle">
+  <div class="visit__grid">
+    <div class="visit__head">
+      <h2 id="visitTitle" class="h-lg split-lines">Kako izgleda prvi dolazak</h2>
+      <p>Prvi termin je duži od ostalih. Dio vremena ide na razgovor i testove pokreta, da tretman ne bude nagađanje. Ponesite nalaze ako ih imate.</p>
+      <a class="btn btn--sky" href="#rezervacija">Rezerviši prvi termin</a>
+    </div>
+    <div class="slip" aria-label="Tok prvog dolaska">
+      <p class="slip__title">Physio Care · prvi termin</p>
+      <div class="slip__group">
+        <p class="slip__h">Prije dolaska</p>
+        <p class="slip__row"><span>Zahtjev preko stranice ili Instagrama</span><i></i><b>2 min</b></p>
+        <p class="slip__row"><span>Potvrda termina porukom</span><i></i><b>isti dan</b></p>
+      </div>
+      <div class="slip__group">
+        <p class="slip__h">Na terminu</p>
+        <p class="slip__row"><span>Razgovor: gdje boli i od kada</span><i></i><b>10 min</b></p>
+        <p class="slip__row"><span>Pregled i testovi pokreta</span><i></i><b>10 min</b></p>
+        <p class="slip__row"><span>Prvi tretman</span><i></i><b>30–40 min</b></p>
+      </div>
+      <div class="slip__group">
+        <p class="slip__h">Nakon toga</p>
+        <p class="slip__row"><span>Plan dolazaka i dogovor o cijeni</span><i></i><b>5 min</b></p>
+        <p class="slip__row"><span>Vježbe koje radite kod kuće</span><i></i><b>svaki dan</b></p>
+      </div>
+      <p class="slip__total"><span>Jasan plan oporavka</span><b>oko 60 min</b></p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ O MENI (pismo + Mirza Teletović) ============ -->
+<section class="about" id="o-meni" aria-labelledby="aboutTitle">
+  <div class="about__grid">
+    <div class="letter">
+      <div class="letter__head">
+        <span class="letter__avatar"><svg aria-hidden="true"><use href="#mark"/></svg></span>
+        <h2 id="aboutTitle" class="h-sm">Riječ od Almira</h2>
+      </div>
+      <div class="letter__body reveal-group">
+        <p>Zovem se Almir Potur. Diplomirani sam fizioterapeut i vodim Physio Care.</p>
+        <p>Većina ljudi dođe kad bol traje već sedmicama. Zato prvi termin koristim da shvatim <mark>odakle bol dolazi, a ne samo gdje se osjeća</mark>.</p>
+        <p>Radim rukama, iglom, strujom, čašicama i pokretom. Biram ono što vašem tijelu u tom trenutku treba, a ne ono što je sljedeće na listi.</p>
+        <p>Cijenu dogovaramo otvoreno, prije tretmana. Ako vam mogu pomoći, reći ću koliko dolazaka očekujem. Ako ne mogu, reći ću i to, i uputiti vas dalje.</p>
+      </div>
+      <p class="letter__sign">Almir Potur</p>
+      <p class="letter__role">Dipl. fizioterapeut · Physio Care</p>
+      <div class="letter__strip">
+        <span>Instagram: @physiocare_ap</span>
+        <a class="btn btn--sky btn--sm" href="https://www.instagram.com/physiocare_ap/" target="_blank" rel="noopener">Pošalji poruku</a>
+      </div>
+    </div>
+    <figure class="about__guest">
+      <img src="img/almir-mirza-teletovic.jpg" width="1440" height="1800" alt="Almir Potur (lijevo) i Mirza Teletović pored stola za tretman" loading="lazy">
+      <figcaption><b>Mirza Teletović</b>, bivši NBA košarkaš i reprezentativac Bosne i Hercegovine, s Almirom nakon tretmana.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ============ EDUKACIJA I REZULTATI ============ -->
+<section class="proof" id="edukacija" aria-labelledby="proofTitle">
+  <div class="proof__grid">
+    <div class="proof__head">
+      <h2 id="proofTitle" class="h-lg split-lines">Edukacija i rezultati</h2>
+      <p>Struka se stalno mijenja, pa se i znanje mora obnavljati. Posljednja edukacija bila je posvećena biomehanici u rehabilitaciji.</p>
+    </div>
+    <figure class="proof__cert">
+      <img src="img/certificate-physioverse.jpg" width="1440" height="1920" alt="Almir Potur drži certifikat Biomechanics in Rehabilitation, Physioverse Academy" loading="lazy">
+      <figcaption><b>Biomechanics in Rehabilitation</b>, Physioverse Academy. Sarajevo, 31. maj – 1. juni 2025.</figcaption>
+    </figure>
+    <figure class="proof__detail">
+      <img src="img/certificate.jpg" width="1440" height="1920" alt="Certifikat o pohađanju edukacije Biomechanics in Rehabilitation na ime Almir Potur" loading="lazy">
+    </figure>
+    <figure class="proof__ba">
+      <img src="img/posture-before-after.jpg" width="1170" height="880" alt="Leđa istog pacijenta 10. oktobra i 11. novembra 2024" loading="lazy">
+      <figcaption><b>Prije i poslije.</b> Isti pacijent, 10. oktobar i 11. novembar 2024: mjesec dana između dvije fotografije.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ============ PITANJA ============ -->
+<section class="faq" id="pitanja" aria-labelledby="faqTitle">
+  <div class="faq__grid">
+    <div class="faq__col">
+      <h2 id="faqTitle" class="h-lg split-lines">Prije prvog dolaska</h2>
+      <ul class="faq__facts reveal-group">
+        <li>Konjic 88400, Bosna i Hercegovina</li>
+        <li id="faqHours">Pon–Pet 08–20, subota 09–14</li>
+        <li>Termin preko forme ili poruke na Instagramu</li>
+      </ul>
+      <div class="faq__list">
+        <details>
+          <summary>Koliko košta tretman?</summary>
+          <p>Fiksnog cjenovnika nema. Cijena zavisi od tretmana i broja dolazaka, i dogovaramo je prije nego što počnemo. Pitajte slobodno u poruci.</p>
+        </details>
+        <details>
+          <summary>Trebam li uputnicu od doktora?</summary>
+          <p>Ne treba. Ako imate nalaze, snimke ili otpusno pismo, ponesite ih, jer pomažu da plan bude tačniji.</p>
+        </details>
+        <details>
+          <summary>Boli li dry needling?</summary>
+          <p>Igla je vrlo tanka. Kad pogodi okidačku tačku, osjeti se kratak trzaj mišića, a nakon toga mišić popusti. Dan poslije može biti blaga upala, kao nakon treninga.</p>
+        </details>
+        <details>
+          <summary>Koliko dolazaka mi treba?</summary>
+          <p>Za akutnu ukočenost često dva do tri. Kod diskus hernije ili oporavka nakon operacije plan je duži. Okvirni broj čujete nakon prvog pregleda.</p>
+        </details>
+        <details>
+          <summary>Šta da obučem?</summary>
+          <p>Udobnu odjeću u kojoj se lako krećete: trenerku ili šorc i majicu. Za tretman leđa dobit ćete pokrivač.</p>
+        </details>
+        <details>
+          <summary>Je li hidžama sigurna?</summary>
+          <p>Radi se sa sterilnim jednokratnim priborom. Ako pijete lijekove protiv zgrušavanja krvi, imate dijabetes ili ste trudni, recite to unaprijed.</p>
+        </details>
+      </div>
+      <div class="faq__actions">
+        <a class="btn btn--ink" href="#rezervacija">Rezerviši termin</a>
+        <a class="tlink" href="#kontakt">Postavite drugo pitanje</a>
+      </div>
+    </div>
+    <div class="faq__media">
+      <figure class="faq__tall"><img src="img/masaza-still.jpg" width="720" height="1280" alt="Terapijska masaža ramena i vrata u ordinaciji" loading="lazy"></figure>
+      <figure class="faq__sq"><img src="img/spine-xray.jpg" width="1300" height="1817" alt="Detalj vratnih pršljenova sa anatomske table" loading="lazy"></figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============ REZERVACIJA ============ -->
+<section class="book" id="rezervacija" aria-labelledby="bookTitle">
+  <div class="book__grid">
+    <div class="book__side">
+      <h2 id="bookTitle" class="h-xl split-lines">Rezerviši termin</h2>
+      <p class="book__lead">Odaberite tretman, dan i sat. Zahtjev stiže direktno Almiru, a termin je potvrđen kad vam odgovori porukom ili pozivom.</p>
+      <dl class="book__sum" id="bookSum" aria-live="polite">
+        <div><dt>Tretman</dt><dd data-sum="treatment">nije odabran</dd></div>
+        <div><dt>Dan</dt><dd data-sum="date">nije odabran</dd></div>
+        <div><dt>Vrijeme</dt><dd data-sum="time">nije odabrano</dd></div>
+      </dl>
+      <p class="book__demo">Demo: zahtjev se čuva u ovom pregledniku i odmah se vidi u <a class="tlink" href="admin.html">admin panelu</a>.</p>
+    </div>
+
+    <form class="book__form" id="bookForm" novalidate>
+      <fieldset class="fs">
+        <legend>Tretman</legend>
+        <div class="opts" id="optTreat"></div>
+      </fieldset>
+
+      <fieldset class="fs">
+        <legend>Dan</legend>
+        <div class="days" id="optDays"></div>
+      </fieldset>
+
+      <fieldset class="fs">
+        <legend>Vrijeme</legend>
+        <p class="fs__hint" id="slotHint">prvo odaberite dan</p>
+        <div class="slots" id="optSlots"></div>
+      </fieldset>
+
+      <fieldset class="fs">
+        <legend>Vaši podaci</legend>
+        <div class="fields">
+          <label class="field"><span>Ime i prezime</span><input name="name" autocomplete="name" placeholder="Ime i prezime" required></label>
+          <label class="field"><span>Telefon</span><input name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="06x xxx xxx" required></label>
+          <label class="field field--full"><span>Email (nije obavezno)</span><input name="email" type="email" autocomplete="email" placeholder="ime@primjer.ba"></label>
+          <label class="field field--full"><span>Šta vas muči?</span><textarea name="note" rows="3" placeholder="Npr. bol u križima tri sedmice, gore kad sjedim"></textarea></label>
+        </div>
+      </fieldset>
+
+      <p class="form__err" id="bookErr" role="alert"></p>
+      <button class="btn btn--sky btn--lg magnetic" type="submit">Pošalji zahtjev za termin</button>
+    </form>
+
+    <div class="book__done" id="bookDone" hidden tabindex="-1">
+      <svg class="book__doneMark" aria-hidden="true"><use href="#mark"/></svg>
+      <h3 class="h-md">Zahtjev je poslan</h3>
+      <p id="bookDoneText"></p>
+      <button type="button" class="btn btn--ink" id="bookAgain">Nova rezervacija</button>
+    </div>
+  </div>
+</section>
+
+<!-- ============ KONTAKT (kartica na fotografiji) ============ -->
+<section class="contact" id="kontakt" aria-labelledby="contactTitle">
+  <figure class="contact__photo"><img src="img/cupping-room.jpg" width="1170" height="1413" alt="Vakuum čašice na ramenima pacijenta u ordinaciji Physio Care" loading="lazy"></figure>
+  <div class="contact__card">
+    <h2 id="contactTitle" class="h-sm">Pišite nam</h2>
+    <p class="contact__addr">Physio Care<br>Konjic 88400, Bosna i Hercegovina</p>
+    <dl class="contact__hours" id="contactHours"></dl>
+    <p class="contact__ig"><a class="tlink" href="https://www.instagram.com/physiocare_ap/" target="_blank" rel="noopener">Instagram @physiocare_ap</a></p>
+    <form class="cform" id="contactForm" novalidate>
+      <label class="field"><span>Ime</span><input name="name" autocomplete="name" placeholder="Vaše ime" required></label>
+      <label class="field"><span>Email ili telefon</span><input name="contact" placeholder="Kako da vam odgovorimo" required></label>
+      <label class="field"><span>Poruka</span><textarea name="text" rows="3" placeholder="Pitanje o tretmanu, cijeni ili terminu" required></textarea></label>
+      <p class="form__err" id="contactErr" role="alert"></p>
+      <button class="btn btn--sky btn--block" type="submit">Pošalji poruku</button>
+    </form>
+    <p class="cform__ok" id="contactOk" hidden>Hvala, poruka je stigla. Odgovor dolazi u toku radnog dana.</p>
+  </div>
+</section>
+
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer class="foot">
+  <figure class="foot__photo"><img src="img/cupping-spine.jpg" width="1440" height="1440" alt="Niz vakuum čašica duž cijele kičme pacijenta" loading="lazy"></figure>
+  <div class="foot__side">
+    <a class="foot__brand" href="#top"><svg aria-hidden="true"><use href="#mark"/></svg><span>Physio Care</span></a>
+    <nav class="foot__menu" aria-label="Footer navigacija">
+      <a href="#tretmani">Tretmani</a>
+      <a href="#lijecimo">Šta liječimo</a>
+      <a href="#ordinacija">Iz ordinacije</a>
+      <a href="#o-meni">O meni</a>
+      <a href="#pitanja">Pitanja</a>
+      <a href="#rezervacija">Rezervacija</a>
+    </nav>
+    <div class="foot__cols">
+      <p>Almir Potur<br>Dipl. fizioterapeut<br>Konjic 88400</p>
+      <p><a href="https://www.instagram.com/physiocare_ap/" target="_blank" rel="noopener">Instagram</a><br><a href="#kontakt">Poruka</a><br><a href="admin.html">Admin (demo)</a></p>
+    </div>
+    <p class="foot__legal">© <span id="year">2026</span> Physio Care. Fotografije i snimci iz ordinacije Physio Care. Anatomske table: J. Sobotta 1909 (javno vlasništvo) i Wellcome Collection (CC BY 4.0), obojene. <a href="credits.html">Izvori</a></p>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.3.4/dist/lenis.min.js"></script>
+<script src="js/store.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
