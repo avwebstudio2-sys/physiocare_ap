@@ -271,6 +271,93 @@ input[type="checkbox"] { width: 18px; height: 18px; accent-color: var(--ink); }
   .hrow { grid-template-columns: 1fr; gap: 4px; padding: 8px 0; }
   .vhead__act .b { padding: 0 10px; }
 }
+/* ---------- telefon ---------- */
+@media (max-width: 600px) {
+  .app { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr; }
+  .side, .main { min-width: 0; }
+  .side { padding: 8px 12px 0; gap: 4px 12px; }
+  .side__brand { padding: 4px 0; }
+  .side__brand svg { width: 24px; height: 30px; }
+  .side__foot button { min-height: 40px; }
+  .side__nav { margin: 0 -12px; padding: 0 12px 8px; width: calc(100% + 24px); scrollbar-width: none; scroll-snap-type: x proximity; }
+  .side__nav::-webkit-scrollbar { display: none; }
+  .side__nav a { flex: none; min-height: 40px; scroll-snap-align: start; }
+  .main { padding: 16px 12px 40px; }
+
+  .vhead { align-items: flex-start; margin-bottom: 16px; }
+  .vhead h2 { font-size: 26px; }
+  .vhead > .b--primary { width: 100%; min-height: 44px; }
+  .vhead__act { width: 100%; }
+  .vhead__act .b { flex: 1; padding: 0 6px; }
+
+  .kpi { padding: 12px 14px; }
+  .kpi b { font-size: 32px; }
+  .kpi span { font-size: 13px; }
+  .kpi small { font-size: 12px; }
+  .panel { padding: 14px; }
+  .panel--flush { padding: 0; }
+
+  /* kičma dana */
+  .spine::before { left: 47px; }
+  .vert { grid-template-columns: 40px 16px minmax(0, 1fr) auto; gap: 0 8px; min-height: 44px; }
+  .vert__t { font-size: 13px; }
+  .vert__who { flex-direction: column; align-items: flex-start; gap: 0; }
+  .vert__who b { line-height: 1.2; }
+  .vert__who small { max-width: 100%; font-size: 13px; }
+
+  /* red čekanja: dugmad ispod imena */
+  .queue li { grid-template-columns: 32px minmax(0, 1fr); }
+  .queue .q__note { grid-column: 2; }
+  .queue .q__act { grid-column: 2; order: 1; margin-top: 4px; }
+  .queue .q__act .b { flex: 1; min-height: 40px; }
+
+  .week { gap: 6px; height: 150px; }
+
+  /* rezervacije */
+  .toolbar { flex-direction: column; }
+  .tabs { overflow-x: auto; scrollbar-width: none; min-width: 0; max-width: 100%; }
+  .tabs::-webkit-scrollbar { display: none; }
+  .tabs button { flex: none; min-height: 36px; }
+  .search { width: 100%; min-height: 44px; }
+  .tbl, .tbl tbody { display: block; }
+  .tbl tr { grid-template-columns: minmax(0, 1fr) auto; padding: 14px; }
+  .tbl td:nth-child(2) { grid-column: 1 / 3; color: var(--ink-2); }
+  .tbl td:nth-child(3) { grid-column: 1; }
+  .tbl td:nth-child(4) { display: none; }
+  .tbl td:nth-child(5) { grid-column: 2; grid-row: 1; justify-self: end; }
+  .tbl td:nth-child(1) { grid-column: 1; grid-row: 1; }
+  .tbl .acts .b { min-height: 40px; flex: 1; }
+
+  /* kalendar: horizontalni skrol s fiksnom kolonom vremena */
+  .cal { grid-template-columns: 44px repeat(6, 112px); min-width: 0; width: max-content; }
+  .cal__time { position: sticky; left: 0; z-index: 3; background: var(--panel); }
+  .cal__h:first-child { position: sticky; left: 0; z-index: 3; background: var(--panel); }
+
+  /* poruke */
+  .inbox { min-height: 0; }
+  .inbox__list { max-height: 260px; }
+  .inbox__list button { padding: 12px 14px; }
+  .inbox__read { padding: 18px 14px; border-top: 1px solid var(--line); }
+  .inbox__read .body { font-size: 15px; }
+  .inbox__read .acts .b { flex: 1; min-height: 40px; }
+
+  /* postavke */
+  .settings { padding: 16px 14px; }
+  .hrow { grid-template-columns: auto minmax(0, 1fr); gap: 6px 16px; padding: 10px 0; }
+  .hrow strong { grid-column: 1 / -1; }
+  .hrow .range { flex-wrap: wrap; }
+  .hrow select { min-height: 40px; }
+  .f--inline { grid-template-columns: 1fr; }
+  .settings__act .b { flex: 1; min-height: 44px; }
+
+  /* dijalog */
+  .dlg { width: calc(100% - 24px); max-height: calc(100svh - 24px); }
+  .dlg form { padding: 18px; gap: 12px; }
+  .dlg__act { flex-direction: column-reverse; }
+  .dlg__act .b { width: 100%; min-height: 44px; }
+  .f input, .f select { min-height: 44px; font-size: 16px; }
+  .toast { left: 12px; right: 12px; transform: translateY(140%); text-align: center; }
+}
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition-duration: .01ms !important; }
 }
